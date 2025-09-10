@@ -5,7 +5,7 @@ import java.util.List;
 
 public class TreeNode implements Comparable<TreeNode> {
     TreeNode parent;
-    List<TreeNode> children;
+    ArrayList<TreeNode> children;
     int[][] numbers;
     int layer;
     int function;
@@ -46,6 +46,9 @@ public class TreeNode implements Comparable<TreeNode> {
             }
         }
         return result;
+    }
+    public int CountChildren(){
+        return children.size();
     }
     @Override
     public int compareTo(TreeNode other){

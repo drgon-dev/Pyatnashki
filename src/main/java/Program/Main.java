@@ -17,11 +17,25 @@ public class Main {
         numbers[2] = new int[]{7, 0, 6};
 
         TreeNode root = new TreeNode(numbers);
+        root.CalcFunction();
         System.out.println(TreeNode.estimate);
 
+        boolean valid = false;
         boolean found = false;
+        int counter = 0;
         while(!found){
-            Arrays.sort(TreeNode.estimate.toArray());
+            Object[] elements = TreeNode.estimate.toArray();
+            Arrays.sort(elements);
+            while(!valid){
+//                if(elements[counter].CountChildren() < 3)
+//                    valid = true;
+//                counter++;
+            }
+
+
+
+            valid = false;
+            counter = 0;
         }
 
         ReturnToChikago();
