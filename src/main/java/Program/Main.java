@@ -26,13 +26,19 @@ public class Main {
         while(!found){
             Object[] elements = TreeNode.estimate.toArray();
             Arrays.sort(elements);
+
             while(!valid){
-//                if(elements[counter].CountChildren() < 3)
-//                    valid = true;
-//                counter++;
+                TreeNode temp = (TreeNode) elements[counter];
+                switch(temp.CountChildren()){
+                    case 1:
+                        break;
+                    case 2:
+                        break;
+                    default:
+                        counter++;
+                        break;
+                }
             }
-
-
 
             valid = false;
             counter = 0;
