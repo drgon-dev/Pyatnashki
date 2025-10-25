@@ -1,13 +1,6 @@
 package Program;
 
-import com.sun.source.tree.Tree;
-
-import java.io.OutputStream;
-import java.io.OutputStreamWriter;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
-import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
@@ -46,7 +39,24 @@ public class Main {
 
         ReturnToChikago();
     }
+
     public static void ReturnToChikago(){
         System.out.println("vodku peredavai i zakusivai");
     }
+
+    /**Возвращает пару значений - координаты пустой ячейки */
+    public static Pair ReturnPosition(int[][] input){
+        Pair result = new Pair();
+
+        for(int i = 0; i < input.length; i++){
+            for(int j = 0; j < input[i].length; j++){
+                if(input[i][j] == 0){
+                    result.setFirst(i);
+                    result.setSecond(j);
+                }
+            }
+        }
+        return result;
+    }
+
 }
