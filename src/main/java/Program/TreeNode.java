@@ -1,6 +1,5 @@
 package Program;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 public class TreeNode implements Comparable<TreeNode> {
@@ -9,7 +8,7 @@ public class TreeNode implements Comparable<TreeNode> {
     int[][] numbers;
     int layer;
     int function;
-    static List<TreeNode> estimate = new ArrayList<TreeNode>();
+    static List<TreeNode> estimate = new ArrayList<>();
     TreeNode(TreeNode origin){
         this.parent = origin.parent;
         this.children = origin.children;
@@ -18,23 +17,24 @@ public class TreeNode implements Comparable<TreeNode> {
         this.layer = origin.layer;
         estimate.add(this);
     }
+
     TreeNode(int[][] input){
         this.numbers = input;
         layer = 0;
         estimate.add(this);
     }
+
     void AddChild(TreeNode child){
         this.children.add(child);
         child.parent = this;
         child.layer = this.layer + 1;
     }
-//    void SetParent(TreeNode parent){
-//        this.parent = parent;
-//        parent.AddChild(this);
-//    }
+
+    /**Вычисляет значение функции приближения к решению */
     void CalcFunction(){
         this.function = checkErrors(this.numbers) + this.layer;
     }
+
     static int checkErrors(int[][] input){
         int counter = 0;
         int result = 0;
@@ -47,9 +47,11 @@ public class TreeNode implements Comparable<TreeNode> {
         }
         return result;
     }
+
     public int CountChildren(){
         return children.size();
     }
+
     @Override
     public int compareTo(TreeNode other){
         this.CalcFunction();

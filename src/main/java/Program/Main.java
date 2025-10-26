@@ -59,4 +59,36 @@ public class Main {
         return result;
     }
 
+    /**Возвращает 4 значения: возможность двигать вверх, вниз, влево и вправо */
+    boolean[] CheckForSteps(Pair input){
+        boolean[] result = new boolean[4];
+
+        switch (input.getFirst()){
+            case 0:
+                result[1] = true;
+                break;
+            case 3:
+                result[0] = true;
+                break;
+            default:
+                result[0] = true;
+                result[1] = true;
+        }
+
+        switch(input.getSecond()){
+            case 0:
+                result[3] = true;
+                break;
+            case 3:
+                result[2] = true;
+                break;
+            default:
+                result[2] = true;
+                result[3] = true;
+                break;
+        }
+
+        return result;
+    }
+
 }
