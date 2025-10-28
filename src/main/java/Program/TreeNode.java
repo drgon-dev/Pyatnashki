@@ -7,8 +7,8 @@ public class TreeNode implements Comparable<TreeNode> {
     ArrayList<TreeNode> children;
     int[][] numbers;
     int layer;
-    public int layerk = 1;
-    public int errork = 1;
+    public static int layerk = 1;
+    public static int errork = 1;
     int function;
     static List<TreeNode> estimate = new ArrayList<>();
     TreeNode(TreeNode origin){
@@ -191,13 +191,21 @@ public class TreeNode implements Comparable<TreeNode> {
         throw new RuntimeException();
     }
 
-    public void PrintNumbers(){
+    public String PrintNumbers(){
+        String result = "";
+
         for (int[] row : numbers) {
             for(int number : row){
-                System.out.print(number);
+                result += number;
             }
-            System.out.println();
+            result += "\n";
         }
+
+        return result;
+    }
+
+    public static void Flush(){
+        estimate = new ArrayList<>();
     }
 
     @Override
